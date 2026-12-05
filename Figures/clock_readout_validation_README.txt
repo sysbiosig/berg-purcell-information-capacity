@@ -27,6 +27,11 @@ E[T/T_v]. With an exact calibration, the values would instead be divided
 by E[T/T_v]^2 = (25/24)^2. The plotted theory retains only the leading
 switching and clock terms. Finite-clock deviations from that approximation
 are therefore expected; the validation uses the exact moments instead.
+For Z=T/Tv, E[Z]=m/(m-1), E[Z^2]=m^2/[(m-1)(m-2)], and
+Var(Z)=m^2/[(m-1)^2(m-2)]. At m=25 this clock variance is 17.9% above
+the leading 1/m approximation. Var(Y_B)=E[Z^2]v+p^2 Var(Z), with
+p replaced by 1-p for Y_U. Simply substituting 1/(m-2) for 1/m
+does not correct the uncalibrated outputs; 1/(m-2) is CV(Z)^2.
 
 Panel B: asymptotic FI integral at k_-T = 10, N = 1, cmin/Kd = 0.001,
 sigma_T/T = 0.1 or 0.3. It is not a simulation-based Shannon capacity estimate.

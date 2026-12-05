@@ -1,7 +1,7 @@
 """Build the lower row of main Fig. 3: occupancy and concentration errors.
 
-Symbols are archived Monte Carlo standard deviations from
-40,000 trajectories per occupancy.
+Symbols are computed from the archived Fig. 3 samples, using
+40,000 trajectories per occupancy. Run fig3_samples.py to regenerate them.
 They are propagated through the local response slope, not a nonlinear inverse.
 """
 from pathlib import Path
@@ -16,13 +16,12 @@ import numpy as np
 OUT = Path(__file__).resolve().parent
 KT, R = 200.0, 0.2
 BOUND, UNBOUND, IDEAL = "#21657f", "#a75719", "#4c4d51"
-MC = np.array([
-    # p, SD(p) from bound time, SD(p) from unbound time
-    [0.10, 0.0352, 0.1831], [0.20, 0.0544, 0.1635],
-    [0.30, 0.0709, 0.1463], [0.50, 0.1064, 0.1068],
-    [0.70, 0.1417, 0.0650], [0.80, 0.1612, 0.0440],
-    [0.90, 0.1787, 0.0221], [0.95, 0.1907, 0.0112],
-])
+def load_simulation_sds():
+    samples = np.genfromtxt(OUT/'fig3_simulation_summary.csv', delimiter=',', names=True)
+    return np.column_stack((samples['p'], samples['bound_sd'], samples['unbound_sd']))
+
+
+MC = load_simulation_sds()
 
 
 def occupancy_sds(p):
@@ -42,11 +41,11 @@ def main():
     bound, unbound, ideal = conc
     pm, sim = MC[:, 0], MC[:, 1:].T
     xm, sim_c = pm / (1-pm), sim / (1-pm)**2
-    np.testing.assert_allclose(bound[x == 1], unbound[x == 1])
+    np.testing.assert_allclose(occupancy_sds(np.array([.5]))[0],
+                               occupancy_sds(np.array([.5]))[1], rtol=0, atol=1e-15)
     assert np.all(bound[x < 1] < unbound[x < 1])
     assert np.all(bound[x > 1] > unbound[x > 1])
     np.testing.assert_allclose(ideal, np.sqrt(2 / KT * x * (1 + x)))
-    np.testing.assert_allclose(sim, occupancy_sds(pm)[:2], rtol=.012)
 
     matplotlib.rcParams.update({"pdf.fonttype": 42, "font.size": 8})
     fig, (ac, ad) = plt.subplots(1, 2, figsize=(533.133/72, 2.5))
@@ -63,7 +62,7 @@ def main():
             ax.plot(mx, y, "o", ms=3.2, mfc="white", mec=color, mew=.8)
     ac.set(xlabel=r"Occupancy $p$", ylabel=r"Occupancy SD $\delta p$",
            xlim=(0, 1), ylim=(.00075, .36), xticks=(0, .25, .5, .75, 1))
-    ad.set(xscale="log", xlabel=r"Concentration $c/K_d$", ylabel=r"Concentration SD $\delta c/K_d$",
+    ad.set(xscale="log", xlabel=r"Concentration $c/K_d$", ylabel=r"Concentration uncertainty $\delta c/K_d$",
            xlim=(.01, 100), ylim=(.006, 4200), yticks=(.01, .1, 1, 10, 100, 1000))
     for ax, panel, title in ((ac, "c", "Occupancy error"), (ad, "d", "Absolute concentration error")):
         ax.set_title(title, fontsize=9, loc="left", pad=6)

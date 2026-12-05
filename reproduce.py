@@ -14,7 +14,7 @@ def main():
     parser.add_argument('--only', nargs='+', choices=['fig1','fig2','fig3','fig4','clock','s1','s2'],
                         default=['fig1','fig2','fig3','fig4','clock','s1','s2'])
     parser.add_argument('--rerun-simulations', action='store_true',
-                        help='Rerun the clock-readout validation simulation, rather than only redrawing it.')
+                        help='Rerun the simulations for selected Fig. 3 and clock-validation panels.')
     args = parser.parse_args()
     selected = set(args.only)
     if args.rerun_simulations and selected.intersection({'clock','s1'}): selected.add('clock')
@@ -34,6 +34,7 @@ def main():
     if 'fig1' in selected: latex('fig1_hybrid.tex')
     if 'fig2' in selected: python('fig2_capacity.py')
     if 'fig3' in selected:
+        python('fig3_samples.py', *([] if args.rerun_simulations else ['--plot-only']))
         python('fig3_asymmetry.py')
         latex('fig3_asymmetry.tex')
     if 'fig4' in selected: python('fig4_limited_time_resolution.py')

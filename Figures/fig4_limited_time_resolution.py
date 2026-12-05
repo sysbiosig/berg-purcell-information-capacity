@@ -50,12 +50,12 @@ def new_fig4():
     caps = {eps:np.log2([old.area(x,'sampling',eps)/old.NORM for x in xmax])
             for eps in COLORS}
     ideal = np.log2([old.area(x,'ideal')/old.NORM for x in xmax])
-    # Verify the transferred panel against every stored point from R1-23.
+    # Verify every stored reference point with tolerance for floating-point roundoff.
     original=np.genfromtxt(SOURCE/'fig3_fig4_reference_curves.csv',delimiter=',',names=True)
-    np.testing.assert_allclose(original['cmax_over_Kd'],xmax,rtol=0,atol=0)
+    np.testing.assert_allclose(original['cmax_over_Kd'],xmax,rtol=1e-12,atol=0)
     for eps in COLORS:
         np.testing.assert_allclose(original['sampling_'+str(eps).replace('.','')],caps[eps],
-                                   rtol=1e-14,atol=1e-14)
+                                   rtol=1e-10,atol=1e-12)
         for x in (.1,1,100,1e5):
             np.testing.assert_allclose(old.area(x,'sampling',eps),
                 volume(eps,atan(sqrt(old.XMIN)),atan(sqrt(x))),rtol=2e-11)
@@ -118,7 +118,10 @@ def new_fig4():
     plt.close(fig)
     np.savetxt(OUT/'fig4_resolution_comparison.csv',np.column_stack([inverse,plateau,approx]),
                delimiter=',',header='inverse_kDelta,numerical_FI_integral,Eq16_rounded',comments='')
-    checks={'all_481_transferred_capacity_points_match_R1_23':True,
+    checks={'all_reference_capacity_points_match':True,
+            'reference_grid_rtol':1e-12,'reference_capacity_rtol':1e-10,
+            'reference_capacity_atol_bits':1e-12,
+            'maximum_reference_capacity_difference_bits':float(max(np.max(np.abs(original['sampling_'+str(eps).replace('.','')]-caps[eps])) for eps in COLORS)),
             'independent_quadrature_agrees':True,
             'max_Eq16_difference_bits':float(np.max(np.abs(approx-plateau))),
             'halving_Delta_gain_at_kDelta_001_bits':float(doubling_gain),

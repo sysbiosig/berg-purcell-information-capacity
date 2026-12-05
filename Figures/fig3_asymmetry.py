@@ -1,4 +1,4 @@
-"""Figure 3 C-F. Reuses the original simulation SDs; then compile fig3_asymmetry.tex."""
+"""Figure 3 C-F. Uses the archived Fig. 3 sample standard deviations; then compile fig3_asymmetry.tex."""
 from pathlib import Path
 from math import atan, cos, log, pi, sqrt, tanh
 import importlib.util
@@ -24,7 +24,7 @@ def module(name, path):
     return result
 
 old = module('readout_capacity', SOURCE/'readout_capacity.py')
-errors = module('original_fig3_errors', SOURCE/'figA_errors.py')
+errors = module('fig3_errors', SOURCE/'figA_errors.py')
 COLORS = dict(old.SAMPLING_INTERVALS)
 IDEAL = old.STYLES['ideal'][0]
 plt.rcParams.update({'font.family':'DejaVu Sans', 'font.size':8.3,
@@ -71,7 +71,7 @@ def lower_fig3():
         old.curve(ae,xx,np.array([old.weight(log(z),m) for z in xx]),m)
         old.curve(af,xmax,np.log2([old.area(z,m)/old.NORM for z in xmax]),m)
     axes_style(ae,'E   Relative sensing precision')
-    axes_style(af,'F   Capacity over the input range')
+    axes_style(af,'F   Capacity over concentration range')
     for ax in (ae,af):
         ax.set_xscale('log')
         ax.minorticks_off()

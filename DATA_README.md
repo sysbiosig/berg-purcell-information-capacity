@@ -19,22 +19,32 @@ for conventions and reproduction commands.
 
 ## Main Fig. 3
 
-Panels A/B are supplied as archived vector artwork in
-`Figures/fig3_readout_distributions.pdf`. The original generating script, cloud
-samples and random seed are not available in the archive. Figure assembly
-reuses this artwork, rather than claiming to regenerate those samples.
+Panels A–D are regenerated from a common dataset of 40,000 stationary Gillespie
+trajectories at each occupancy 0.05, 0.10, 0.20, 0.30, 0.50, 0.70, 0.80, 0.90
+and 0.95 (360,000 records). `Figures/fig3_samples.py` reuses the direct Gillespie
+simulator in `clock_readout_validation.py`. Parameters are k_minus = Kd = 1,
+T = 200, and an independent log-normal multiplicative clock Z with mean 1 and
+coefficient of variation 0.2. The PCG64 master seed is **2026120503**.
 
-The simulation symbols in panels C/D are the rounded standard deviations in
-`Figures/figA_errors.py` (`MC`). Their historical calculation used 40,000 Gillespie
-trajectories per occupancy, k_minus = Kd = 1, T = 200, and an independent log-normal
-multiplicative clock Z with mean 1 and coefficient of variation 0.2. The original
-raw trajectories and seed for this earlier calculation are not archived. The
-published symbols are reproduced from the supplied summaries; analytical curves
-are recalculated. This limitation does not apply to the separately archived
-clock-readout validation simulation described above.
+`Figures/fig3_samples.npz` archives accumulated bound and unbound time, the clock
+factor and clock readout, both normalized outputs, initial state and switch count.
+Complete event-time lists are not stored. `fig3_run.json` records RNG streams,
+software versions, hashes and exact finite-window moment checks.
+
+Each marginal histogram in A or B uses all 40,000 samples for its occupancy;
+each scatter cloud shows the first 1,500 in stored order, with no reselection.
+Histogram bin counts are in `fig3_histograms.csv`. C and D read sample standard
+deviations from `fig3_simulation_summary.csv`, calculated directly from the raw
+outputs (ddof=1), with no rounded hard-coded values. These are new simulations
+replacing the earlier artwork and summaries, not recovered historical samples.
+The saved seed was rerun independently and all stored sample arrays and summary
+CSVs reproduced exactly in the recorded software environment.
 
 Panels E/F are recomputed from the Fisher-information integrals in
 `Figures/readout_capacity.py`.
+
+Rebuild from the archived samples with `python reproduce.py --only fig3`, or
+regenerate the samples with `python reproduce.py --only fig3 --rerun-simulations`.
 
 ## Limited time resolution
 

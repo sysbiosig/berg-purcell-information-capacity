@@ -38,12 +38,14 @@ capacity calculation for Fig. S2 is recalculated. Figures 1 and 3 also require
 ```bash
 python reproduce.py --only fig2 fig4 s1
 python reproduce.py --only clock s1 --rerun-simulations
+python reproduce.py --only fig3 --rerun-simulations
 ```
 
 The second command regenerates the 200,000 trajectories used for clock-readout validation and Fig. S1
 with the recorded seed. It takes longer and overwrites their saved results and
-metadata in the working copy. Keep a clean release copy for comparison. It does
-not rerun the historical Fig. 3 simulation (see the data documentation).
+metadata in the working copy. The third command regenerates all 360,000
+trajectories for Fig. 3A–D using seed 2026120503. Keep a clean release copy
+for numerical comparison; run timestamps and PDF metadata can change.
 
 The archived clock-readout simulation used Python 3.9.13, NumPy 1.21.5, SciPy 1.9.1
 and Matplotlib 3.5.2. Versions and RNG details are in
@@ -56,7 +58,7 @@ between installations; compare the numerical source files.
 | --- | --- | --- |
 | Fig. 1 | `Figures/fig1_hybrid.tex` and `fig1_hybrid_drawing.tex` | `Figures/fig1_hybrid.pdf` |
 | Fig. 2 | `Figures/fig2_capacity.py` | `Figures/fig2_bound_time_capacity.pdf` |
-| Fig. 3 | `Figures/fig3_asymmetry.py`, `figA_errors.py`, `readout_capacity.py`, `fig3_asymmetry.tex`; archived A/B panel | `Figures/fig3_asymmetry.pdf` |
+| Fig. 3 | `Figures/fig3_samples.py`, `fig3_asymmetry.py`, `figA_errors.py`, `readout_capacity.py`, `fig3_asymmetry.tex` | `Figures/fig3_asymmetry.pdf` |
 | Fig. 4 | `Figures/fig4_limited_time_resolution.py`, shared helpers and reference curves | `Figures/fig4_limited_time_resolution.pdf` |
 | Clock-readout validation | `Figures/clock_readout_validation.py` | `Clock_readout_validation.pdf` |
 | Fig. S1 | `Figures/supplement_fig_s1.py`; saved clock-readout validation figure results | `Figures/Fig_S1_clock_simulation.pdf` |
@@ -71,7 +73,7 @@ optimization, not the continuous-input capacity. Limited time resolution is
 modeled by periodic state observations, not a hard dwell-time detector cutoff.
 
 The clock-readout simulations use an independent Erlang clock and the error-propagation
-convention in `Figures/clock_readout_validation_README.txt`. The historical Fig. 3 comparison
+convention in `Figures/clock_readout_validation_README.txt`. The Fig. 3 comparison
 uses a log-normal multiplicative clock. These are separate calculations.
 
 ## License and citation

@@ -1,5 +1,9 @@
 {
-  "all_481_transferred_capacity_points_match_R1_23": true,
+  "all_reference_capacity_points_match": true,
+  "reference_grid_rtol": 1e-12,
+  "reference_capacity_rtol": 1e-10,
+  "reference_capacity_atol_bits": 1e-12,
+  "maximum_reference_capacity_difference_bits": 0.0,
   "independent_quadrature_agrees": true,
   "max_Eq16_difference_bits": 0.010941030788637951,
   "halving_Delta_gain_at_kDelta_001_bits": 0.11176594321747091,
