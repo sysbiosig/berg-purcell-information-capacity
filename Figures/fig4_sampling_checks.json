@@ -1,0 +1,39 @@
+{
+  "parameters": {
+    "N": 1,
+    "kT": 10.0,
+    "sigma_T_over_T": 0.2,
+    "xmin": 0.01
+  },
+  "capacity_crossover": 6.3731354729587775,
+  "sampling": [
+    {
+      "k_delta": 0.001,
+      "capacity_at_1e5": 2.491135085928985,
+      "capacity_at_1e4": 2.4036255061899006,
+      "plateau_at_fixed_xmin": 2.5298800073780816,
+      "full_axis_capacity": 2.556618116360619,
+      "small_bin_capacity": 2.5566352973082873,
+      "equation_16_rounded_capacity": 2.5611507952848855
+    },
+    {
+      "k_delta": 0.01,
+      "capacity_at_1e5": 2.163616032273862,
+      "capacity_at_1e4": 2.129522938633559,
+      "plateau_at_fixed_xmin": 2.1791155288220727,
+      "full_axis_capacity": 2.2131266521480213,
+      "small_bin_capacity": 2.21334602447378,
+      "equation_16_rounded_capacity": 2.2190721872482317
+    },
+    {
+      "k_delta": 0.1,
+      "capacity_at_1e5": 1.7053324711883826,
+      "capacity_at_1e4": 1.6906190113731154,
+      "plateau_at_fixed_xmin": 1.7120869623318193,
+      "full_axis_capacity": 1.758871122925816,
+      "small_bin_capacity": 1.7619883144440327,
+      "equation_16_rounded_capacity": 1.769812153714454
+    }
+  ],
+  "checks": "A/B closed forms; independent angular quadrature; ideal limit; monotonic input range and sampling interval; Eq. 16 limit"
+}

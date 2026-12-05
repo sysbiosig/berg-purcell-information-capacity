@@ -1,0 +1,3 @@
+# Preserve archived bytes so release checksums also work on Windows.
+Figures/** -text
+Clock_readout_validation.pdf binary

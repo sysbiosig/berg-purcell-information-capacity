@@ -1,0 +1,9 @@
+{
+  "figure": "Fig. S1",
+  "source": "Saved theory and simulations used for clock-readout validation figureA",
+  "trajectories_per_concentration": 40000,
+  "input_sha256": {
+    "clock_readout_validation_panel_a_theory.csv": "db87ee205d34d58a8e19d8cd0b0017baf68504d3ef210cd1ae7433d491bfc6ec",
+    "clock_readout_validation_simulation_results.csv": "26b0b8e98a6f46d2ba12831d3734355238cd164332d1680d662819c25f911c9a"
+  }
+}

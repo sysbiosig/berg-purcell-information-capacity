@@ -1,0 +1,263 @@
+{
+  "run_utc": "2026-12-04T12:10:42.082046+00:00",
+  "trajectories_per_concentration": 40000,
+  "total_trajectories": 200000,
+  "concentration_over_Kd": [
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "T": 200.0,
+  "k_minus": 1.0,
+  "Kd": 1.0,
+  "clock_m": 25,
+  "clock_distribution": "Gamma(shape=m, scale=T/m), independent of receptor",
+  "initial_state": "stationary Bernoulli(p)",
+  "master_seed": 20261204,
+  "bit_generator": "PCG64",
+  "spawn_keys_receptor_then_clock_per_point": [
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      4
+    ],
+    [
+      5
+    ],
+    [
+      6
+    ],
+    [
+      7
+    ],
+    [
+      8
+    ],
+    [
+      9
+    ]
+  ],
+  "estimator": "unbiased sample variance of T_state/T_v divided by [p(1-p)]^2",
+  "mean_calibration": "none; ideal response slope retained",
+  "python": "3.9.13",
+  "numpy": "1.21.5",
+  "scipy": "1.9.1",
+  "matplotlib": "3.5.2",
+  "exact_moment_validation": [
+    {
+      "c_over_Kd": 0.1,
+      "occupancy": {
+        "sample_mean": 0.09066680406155733,
+        "exact_mean": 0.09090909090909091,
+        "sample_variance": 0.0007471415732768991,
+        "exact_variance": 0.0007478997336247524,
+        "variance_mc_se": 5.594062428419977e-06,
+        "mean_z": -1.7718956650043882,
+        "variance_z": -0.135529475681489
+      },
+      "clock_readout": {
+        "sample_mean": 200.23374854277372,
+        "exact_mean": 200.0,
+        "sample_variance": 1602.5926512051255,
+        "exact_variance": 1600.0,
+        "variance_mc_se": 11.95930319695331,
+        "mean_z": 1.1687427138686246,
+        "variance_z": 0.21678948701509956
+      },
+      "bound_readout": {
+        "sample_mean": 0.09430581276068717,
+        "exact_mean": 0.09469696969696971,
+        "sample_variance": 0.0012206661717736093,
+        "exact_variance": 0.0012366987666492767,
+        "variance_mc_se": 1.1111540851293416e-05,
+        "mean_z": -2.2245853236640873,
+        "variance_z": -1.4428777331814582
+      },
+      "unbound_readout": {
+        "sample_mean": 0.9461554298407228,
+        "exact_mean": 0.946969696969697,
+        "sample_variance": 0.03987310001519286,
+        "exact_variance": 0.0398360070670444,
+        "variance_mc_se": 0.00037119059325733467,
+        "mean_z": -0.8159414547503314,
+        "variance_z": 0.09992965560619585
+      }
+    },
+    {
+      "c_over_Kd": 1.0,
+      "occupancy": {
+        "sample_mean": 0.5000328053765974,
+        "exact_mean": 0.5,
+        "sample_variance": 0.0012555034108588262,
+        "exact_variance": 0.0012468750000000002,
+        "variance_mc_se": 8.780005975504704e-06,
+        "mean_z": 0.1858076389040367,
+        "variance_z": 0.9827340531314421
+      },
+      "clock_readout": {
+        "sample_mean": 199.7827734659662,
+        "exact_mean": 200.0,
+        "sample_variance": 1612.9128247943872,
+        "exact_variance": 1600.0,
+        "variance_mc_se": 12.210599085650024,
+        "mean_z": -1.0861326701690643,
+        "variance_z": 1.0575095213438357
+      },
+      "bound_readout": {
+        "sample_mean": 0.5216416046460799,
+        "exact_mean": 0.5208333333333334,
+        "sample_variance": 0.01336185553880788,
+        "exact_variance": 0.013206002792874354,
+        "variance_mc_se": 0.00012095507826933503,
+        "mean_z": 1.4066999379999896,
+        "variance_z": 1.2885175898649213
+      },
+      "unbound_readout": {
+        "sample_mean": 0.5215276193040216,
+        "exact_mean": 0.5208333333333334,
+        "sample_variance": 0.01333169749462009,
+        "exact_variance": 0.013206002792874354,
+        "variance_mc_se": 0.00012414534487613607,
+        "mean_z": 1.2083220281599363,
+        "variance_z": 1.0124801849891758
+      }
+    },
+    {
+      "c_over_Kd": 10.0,
+      "occupancy": {
+        "sample_mean": 0.9090217879355543,
+        "exact_mean": 0.9090909090909091,
+        "sample_variance": 7.51858250997297e-05,
+        "exact_variance": 7.509732941738953e-05,
+        "variance_mc_se": 5.356342146678046e-07,
+        "mean_z": -1.5952499433136615,
+        "variance_z": 0.16521663463014377
+      },
+      "clock_readout": {
+        "sample_mean": 199.98099540362404,
+        "exact_mean": 200.0,
+        "sample_variance": 1583.0303660114446,
+        "exact_variance": 1600.0,
+        "variance_mc_se": 11.73438116867562,
+        "mean_z": -0.09502298187982205,
+        "variance_z": -1.4461464771448755
+      },
+      "bound_readout": {
+        "sample_mean": 0.9466116006026511,
+        "exact_mean": 0.946969696969697,
+        "sample_variance": 0.03863487545623375,
+        "exact_variance": 0.03907422898257048,
+        "variance_mc_se": 0.00035045589041026647,
+        "mean_z": -0.3623136549224922,
+        "variance_z": -1.253662838488438
+      },
+      "unbound_readout": {
+        "sample_mean": 0.09474706724172349,
+        "exact_mean": 0.09469696969696971,
+        "sample_variance": 0.0004717104329152659,
+        "exact_variance": 0.0004749206821753602,
+        "variance_mc_se": 4.274580391032687e-06,
+        "mean_z": 0.45976498829864987,
+        "variance_z": -0.7510092141041105
+      }
+    },
+    {
+      "c_over_Kd": 100.0,
+      "occupancy": {
+        "sample_mean": 0.9900890088627874,
+        "exact_mean": 0.9900990099009901,
+        "sample_variance": 9.847736273495904e-07,
+        "exact_variance": 9.705420989104203e-07,
+        "variance_mc_se": 7.024792577807276e-09,
+        "mean_z": -2.0303358948491845,
+        "variance_z": 2.025900164530172
+      },
+      "clock_readout": {
+        "sample_mean": 199.92720505811175,
+        "exact_mean": 200.0,
+        "sample_variance": 1585.4118804604839,
+        "exact_variance": 1600.0,
+        "variance_mc_se": 11.726990934761744,
+        "mean_z": -0.3639747094412371,
+        "variance_z": -1.2439780691117686
+      },
+      "bound_readout": {
+        "sample_mean": 1.0313156265277181,
+        "exact_mean": 1.0313531353135315,
+        "sample_variance": 0.045701621065653626,
+        "exact_variance": 0.04624845931542927,
+        "variance_mc_se": 0.00042885553164299836,
+        "mean_z": -0.03488304328210285,
+        "variance_z": -1.2751106361637468
+      },
+      "unbound_readout": {
+        "sample_mean": 0.01032552528550553,
+        "exact_mean": 0.010313531353135315,
+        "sample_variance": 5.749325329773262e-06,
+        "exact_variance": 5.723628817299868e-06,
+        "variance_mc_se": 5.556492919471629e-08,
+        "mean_z": 1.0026650120803162,
+        "variance_z": 0.46245919585978723
+      }
+    },
+    {
+      "c_over_Kd": 1000.0,
+      "occupancy": {
+        "sample_mean": 0.9990014041540444,
+        "exact_mean": 0.999000999000999,
+        "sample_variance": 9.85674756271887e-09,
+        "exact_variance": 9.970010099650788e-09,
+        "variance_mc_se": 7.038787654735298e-11,
+        "mean_z": 0.8115238804061788,
+        "variance_z": -1.6091199576921753
+      },
+      "clock_readout": {
+        "sample_mean": 199.9969423124113,
+        "exact_mean": 200.0,
+        "sample_variance": 1598.5783476969632,
+        "exact_variance": 1600.0,
+        "variance_mc_se": 11.847801523352667,
+        "mean_z": -0.015288437943468125,
+        "variance_z": -0.11999292022529694
+      },
+      "bound_readout": {
+        "sample_mean": 1.040759568659118,
+        "exact_mean": 1.0406260406260408,
+        "sample_variance": 0.04738951540997566,
+        "exact_variance": 0.04708273113324808,
+        "variance_mc_se": 0.00043826206224764164,
+        "mean_z": 0.1230755042655185,
+        "variance_z": 0.700001901041177
+      },
+      "unbound_readout": {
+        "sample_mean": 0.0010402925294985188,
+        "exact_mean": 0.0010406260406260407,
+        "sample_variance": 5.8202049752654835e-08,
+        "exact_variance": 5.837122765684487e-08,
+        "variance_mc_se": 5.366218034985955e-10,
+        "mean_z": -0.2760837915125077,
+        "variance_z": -0.31526468564462345
+      }
+    }
+  ],
+  "validation_threshold": "absolute mean and variance z scores < 6",
+  "script_sha256": "8613567d6d49ceb3a646d3b31578ed818d8993f82872584d4065e0b6113eda91",
+  "files_sha256": {
+    "clock_readout_validation_trajectories.npz": "25d79e98d9b6ab4e08436b3c40767421876f937dad9a6f3b6f0e0afb7d4689cd",
+    "clock_readout_validation_simulation_results.csv": "26b0b8e98a6f46d2ba12831d3734355238cd164332d1680d662819c25f911c9a",
+    "clock_readout_validation_panel_a_theory.csv": "db87ee205d34d58a8e19d8cd0b0017baf68504d3ef210cd1ae7433d491bfc6ec",
+    "clock_readout_validation_panel_b_capacity.csv": "02051883b1fd4d29fa6877c2ad9b5db20c2b369ed3b21afb75f6e4999c0fe70c"
+  }
+}

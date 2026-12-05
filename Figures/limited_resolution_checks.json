@@ -1,0 +1,269 @@
+{
+  "kappa": 3.9659131377228807,
+  "constant_check": 8.881784197001252e-16,
+  "capacity_table": [
+    {
+      "epsilon": 0.0001,
+      "J": 13.17624057191604,
+      "integral_bits": 2.833735358306498,
+      "small_epsilon_bits": 2.8337367748916114,
+      "rounded_bits": 2.837464196076999,
+      "rounding_only_bits": 0.0037274211853874917,
+      "rounded_minus_integral_bits": 0.0037288377705007036
+    },
+    {
+      "epsilon": 0.001,
+      "J": 10.873538923769718,
+      "integral_bits": 2.556618116360619,
+      "small_epsilon_bits": 2.556635297308284,
+      "rounded_bits": 2.5611507952848855,
+      "rounding_only_bits": 0.004515497976601335,
+      "rounded_minus_integral_bits": 0.004532678924266342
+    },
+    {
+      "epsilon": 0.01,
+      "J": 8.569780126927592,
+      "integral_bits": 2.2131266521480213,
+      "small_epsilon_bits": 2.2133460244737764,
+      "rounded_bits": 2.2190721872482313,
+      "rounding_only_bits": 0.005726162774454924,
+      "rounded_minus_integral_bits": 0.005945535100210009
+    },
+    {
+      "epsilon": 0.1,
+      "J": 6.254968680624641,
+      "integral_bits": 1.7588711229258163,
+      "small_epsilon_bits": 1.7619883144440278,
+      "rounded_bits": 1.7698121537144538,
+      "rounding_only_bits": 0.007823839270425959,
+      "rounded_minus_integral_bits": 0.010941030788637507
+    }
+  ],
+  "variance_moment_checks": [
+    {
+      "M": 10,
+      "x": 0.05,
+      "variance_count": 0.03303143649012054,
+      "variance_formula": 0.033031436490120525,
+      "relative_correction": 0.6179707582197567
+    },
+    {
+      "M": 10,
+      "x": 0.2,
+      "variance_count": 0.09712033756809259,
+      "variance_formula": 0.09712033756809262,
+      "relative_correction": 0.580942889591247
+    },
+    {
+      "M": 10,
+      "x": 1.0,
+      "variance_count": 0.14310924626445098,
+      "variance_formula": 0.14310924626445107,
+      "relative_correction": 0.42946353650132885
+    },
+    {
+      "M": 10,
+      "x": 5.0,
+      "variance_count": 0.040206809429338915,
+      "variance_formula": 0.040206809429338915,
+      "relative_correction": 0.15668195008931352
+    },
+    {
+      "M": 10,
+      "x": 20.0,
+      "variance_count": 0.005656624328916207,
+      "variance_formula": 0.005656624328916207,
+      "relative_correction": 0.024864137719269985
+    },
+    {
+      "M": 100,
+      "x": 0.05,
+      "variance_count": 0.007824386635425893,
+      "variance_formula": 0.007824386635425881,
+      "relative_correction": 0.09506070236416919
+    },
+    {
+      "M": 100,
+      "x": 0.2,
+      "variance_count": 0.021249231903014202,
+      "variance_formula": 0.0212492319030142,
+      "relative_correction": 0.08313315803299814
+    },
+    {
+      "M": 100,
+      "x": 1.0,
+      "variance_count": 0.02383743617974519,
+      "variance_formula": 0.0238374361797452,
+      "relative_correction": 0.04966821558577161
+    },
+    {
+      "M": 100,
+      "x": 5.0,
+      "variance_count": 0.004692805506481529,
+      "variance_formula": 0.004692805506481531,
+      "relative_correction": 0.015707129089351124
+    },
+    {
+      "M": 100,
+      "x": 20.0,
+      "variance_count": 0.0005786434320110235,
+      "variance_formula": 0.0005786434320110238,
+      "relative_correction": 0.002486413773812979
+    },
+    {
+      "M": 1000,
+      "x": 0.05,
+      "variance_count": 0.0008564116331962896,
+      "variance_formula": 0.0008564116331962879,
+      "relative_correction": 0.009506332007044871
+    },
+    {
+      "M": 1000,
+      "x": 0.2,
+      "variance_count": 0.0022983249341886254,
+      "variance_formula": 0.0022983249341886262,
+      "relative_correction": 0.008313366882391815
+    },
+    {
+      "M": 1000,
+      "x": 1.0,
+      "variance_count": 0.0024958693665289204,
+      "variance_formula": 0.002495869366528921,
+      "relative_correction": 0.004966821568814783
+    },
+    {
+      "M": 1000,
+      "x": 5.0,
+      "variance_count": 0.00047602035885503235,
+      "variance_formula": 0.00047602035885503294,
+      "relative_correction": 0.0015707129089362892
+    },
+    {
+      "M": 1000,
+      "x": 20.0,
+      "variance_count": 5.799415319240578e-05,
+      "variance_formula": 5.799415319240579e-05,
+      "relative_correction": 0.0002486413773813423
+    }
+  ],
+  "finite_grid_capacities": [
+    {
+      "lower_bits": 1.2137517029238805,
+      "upper_bits": 1.213781702474287,
+      "gap_bits": 2.999955040650093e-05,
+      "iterations": 46435,
+      "M": 10,
+      "epsilon": 0.1,
+      "kT": 1.0,
+      "interior_grid_size": 161,
+      "long_window_FI_bits": 0.09790707548213494,
+      "finite_variance_FI_bits": 0.35661021702184514,
+      "finite_output_bound_bits": 3.4594316186372973
+    },
+    {
+      "lower_bits": 1.2138334091271465,
+      "upper_bits": 1.2138634087072564,
+      "gap_bits": 2.999958010985182e-05,
+      "iterations": 60665,
+      "M": 10,
+      "epsilon": 0.1,
+      "kT": 1.0,
+      "interior_grid_size": 321,
+      "long_window_FI_bits": 0.09790707548213494,
+      "finite_variance_FI_bits": 0.35661021702184514,
+      "finite_output_bound_bits": 3.4594316186372973
+    },
+    {
+      "lower_bits": 1.7353449982101523,
+      "upper_bits": 1.7353749976310455,
+      "gap_bits": 2.9999420893211948e-05,
+      "iterations": 37745,
+      "M": 40,
+      "epsilon": 0.1,
+      "kT": 4.0,
+      "interior_grid_size": 161,
+      "long_window_FI_bits": 1.097907075482135,
+      "finite_variance_FI_bits": 1.159866354019777,
+      "finite_output_bound_bits": 5.357552004618084
+    },
+    {
+      "lower_bits": 1.7356386751992519,
+      "upper_bits": 1.735668674353842,
+      "gap_bits": 2.999915459023228e-05,
+      "iterations": 46458,
+      "M": 40,
+      "epsilon": 0.1,
+      "kT": 4.0,
+      "interior_grid_size": 321,
+      "long_window_FI_bits": 1.097907075482135,
+      "finite_variance_FI_bits": 1.159866354019777,
+      "finite_output_bound_bits": 5.357552004618084
+    },
+    {
+      "lower_bits": 2.201080810926686,
+      "upper_bits": 2.2011108105016963,
+      "gap_bits": 2.9999575010375423e-05,
+      "iterations": 30690,
+      "M": 100,
+      "epsilon": 0.1,
+      "kT": 10.0,
+      "interior_grid_size": 161,
+      "long_window_FI_bits": 1.7588711229258163,
+      "finite_variance_FI_bits": 1.7820324891051342,
+      "finite_output_bound_bits": 6.658211482751795
+    },
+    {
+      "lower_bits": 2.2012798408873215,
+      "upper_bits": 2.201309840465333,
+      "gap_bits": 2.9999578011530303e-05,
+      "iterations": 30780,
+      "M": 100,
+      "epsilon": 0.1,
+      "kT": 10.0,
+      "interior_grid_size": 321,
+      "long_window_FI_bits": 1.7588711229258163,
+      "finite_variance_FI_bits": 1.7820324891051342,
+      "finite_output_bound_bits": 6.658211482751795
+    },
+    {
+      "lower_bits": 2.997853865326272,
+      "upper_bits": 2.9978838643944847,
+      "gap_bits": 2.9999068212660518e-05,
+      "iterations": 13165,
+      "M": 400,
+      "epsilon": 0.1,
+      "kT": 40.0,
+      "interior_grid_size": 161,
+      "long_window_FI_bits": 2.7588711229258163,
+      "finite_variance_FI_bits": 2.764464428849846,
+      "finite_output_bound_bits": 8.64745842645492
+    },
+    {
+      "lower_bits": 2.9979129055453795,
+      "upper_bits": 2.997942905029028,
+      "gap_bits": 2.999948364834637e-05,
+      "iterations": 18152,
+      "M": 400,
+      "epsilon": 0.1,
+      "kT": 40.0,
+      "interior_grid_size": 321,
+      "long_window_FI_bits": 2.7588711229258163,
+      "finite_variance_FI_bits": 2.764464428849846,
+      "finite_output_bound_bits": 8.64745842645492
+    }
+  ],
+  "max_grid_refinement_change_bits": 0.000293676989099545,
+  "single_observation_capacity_check": {
+    "lower_bits": 0.9999999906792064,
+    "upper_bits": 0.9999999999999997,
+    "gap_bits": 9.320793248335235e-09,
+    "iterations": 59
+  },
+  "N": 1,
+  "variance_figure_epsilon": 0.1,
+  "capacity_grid_log_x_limits": [
+    -14,
+    14
+  ],
+  "scope": "Grid bounds bracket only finite-grid capacity. FI values are approximations, not exact capacities or universal lower bounds."
+}

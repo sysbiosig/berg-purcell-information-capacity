@@ -1,0 +1,113 @@
+% Input inside a document with tikz, amsmath and arrows.meta loaded.
+\begingroup%
+\definecolor{bound}{HTML}{21657F}%
+\definecolor{unbound}{HTML}{A75719}%
+\definecolor{ink}{HTML}{1F2930}%
+\definecolor{muted}{HTML}{475761}%
+\definecolor{guide}{HTML}{B4BEC2}%
+% Times are fractions of T. Both traces and the totals below use these edges.
+\def\sOn{.18}\def\sOff{.23}\def\lOn{.53}\def\lOff{.83}%
+\def\briefOn{.65}\def\briefOff{.70}%
+% This short unbound interval spans observation j=3 at 3*T/8.
+\def\seenOn{.35}\def\seenOff{.40}%
+\pgfmathsetmacro{\bFrac}{1-(\sOff-\sOn)-(\lOff-\lOn)+(\briefOff-\briefOn)-(\seenOff-\seenOn)}%
+\def\trueTrace{%
+  \draw[switch] (\sOn,0) -- (\sOn,-1) (\sOff,-1) -- (\sOff,0)
+    (\lOn,0) -- (\lOn,-1) (\lOff,-1) -- (\lOff,0)
+    (\briefOn,-1) -- (\briefOn,0) (\briefOff,0) -- (\briefOff,-1)
+    (\seenOn,0) -- (\seenOn,-1) (\seenOff,-1) -- (\seenOff,0);
+  \draw[bstate] (0,0) -- (\sOn,0) (\sOff,0) -- (\seenOn,0) (\seenOff,0) -- (\lOn,0) (\lOff,0) -- (1,0) (\briefOn,0) -- (\briefOff,0);
+  \draw[ustate] (\sOn,-1) -- (\sOff,-1) (\lOn,-1) -- (\briefOn,-1) (\briefOff,-1) -- (\lOff,-1) (\seenOn,-1) -- (\seenOff,-1);}%
+\begin{tikzpicture}[x=1cm,y=1cm,inner sep=0pt,text=ink,font=\sffamily\small,
+  heading/.style={anchor=west,font=\sffamily\bfseries\fontsize{10}{12}\selectfont},
+  panel/.style={anchor=west,font=\sffamily\bfseries\fontsize{11}{12}\selectfont},
+  labeltext/.style={font=\sffamily\fontsize{8}{10}\selectfont,text=muted},
+  bstate/.style={draw=bound,line width=1.5pt,line cap=butt},
+  ustate/.style={draw=unbound,line width=1.5pt,line cap=butt},
+  switch/.style={draw=ink,line width=.65pt},
+  guides/.style={draw=guide,densely dotted,thin},
+  edge/.style={draw=muted,-{Stealth[length=2.6pt,width=2.6pt]}}]
+  \node[panel] at (0,0) {A};
+  \node[heading] at (.46,0) {One receptor observed over a fixed window};
+  \node[labeltext,anchor=east] at (1.12,-.62) {Bound};
+  \node[labeltext,anchor=east] at (1.12,-1.16) {Unbound};
+  \begin{scope}[shift={(1.31,-.62)},x=6.0cm,y=.54cm]
+    \draw[guides] (0,.22) -- (0,-1.48) (1,.22) -- (1,-1.48);
+    \trueTrace
+    \draw[edge] (-.009,-1.55) -- (1.035,-1.55);
+    \node[below=2pt] at (0,-1.55) {$0$};
+    \node[below=2pt] at (1,-1.55) {$T$};
+  \end{scope}
+  \node[labeltext,anchor=west] at (8.25,-.48) {Accumulated time};
+  \begin{scope}[shift={(8.25,-.92)},x=4.55cm]
+    \fill[bound] (0,-.12) rectangle (\bFrac,.12);
+    \fill[unbound] (\bFrac,-.12) rectangle (1,.12);
+    \node[below=2pt] at ({\bFrac/2},-.12) {$T_B$};
+    \node[below=2pt] at ({(1+\bFrac)/2},-.12) {$T_U$};
+  \end{scope}
+  \node at (10.52,-1.65) {$T_B+T_U=T$};
+
+  \draw[guide] (0,-2.02) -- (13.13,-2.02);
+  \draw[guide] (6.10,-2.25) -- (6.10,-6.13);
+  \node[panel] at (0,-2.43) {B};
+  \node[heading] at (.46,-2.43) {Uncertain normalization};
+  \node[panel] at (6.38,-2.43) {C};
+  \node[heading] at (6.84,-2.43) {Limited time resolution};
+  \node[labeltext,anchor=west] at (0,-2.94) {Every interval is registered.};
+  \node[labeltext,anchor=west] at (6.38,-2.94) {The observation duration $T$ is known exactly.};
+
+  \node[labeltext,text=bound,align=center] at (1.27,-3.76) {Accumulate\\bound time};
+  \node[labeltext,text=unbound,align=center] at (4.30,-3.76) {Accumulate\\unbound time};
+  \node at (1.27,-4.53) {$\displaystyle Y_B=\frac{T_B}{T_v}$};
+  \node at (4.30,-4.53) {$\displaystyle Y_U=\frac{T_U}{T_v}$};
+  \node[labeltext] at (2.78,-5.28) {Both use the same clock reading $T_v$.};
+  \node at (2.78,-5.95) {$\displaystyle Y_B+Y_U=\frac{T}{T_v}$};
+
+
+  \node[labeltext,anchor=east] at (7.69,-3.74) {Actual};
+  \node[labeltext,anchor=east] at (7.48,-4.88) {Observed};
+  \begin{scope}[shift={(7.86,-3.53)},x=5.12cm,y=.41cm]
+    % Eight observations at j*T/8, j=0,...,7. T is a boundary, not a ninth observation.
+    \foreach \j in {0,...,7} {
+      \pgfmathsetmacro{\samplex}{\j/8}
+      \draw[guides] (\samplex,.28) -- (\samplex,-4.05);
+    }
+    \draw[guides] (1,.28) -- (1,-4.05);
+    \trueTrace
+    % The lower record holds each observed state for one observation interval.
+    \draw[bstate] (0,-2.8) -- ({3/8},-2.8)
+      ({4/8},-2.8) -- ({5/8},-2.8) ({7/8},-2.8) -- (1,-2.8);
+    \draw[ustate] ({3/8},-3.8) -- ({4/8},-3.8)
+      ({5/8},-3.8) -- ({7/8},-3.8);
+    \draw[switch] ({3/8},-2.8) -- ({3/8},-3.8)
+      ({4/8},-3.8) -- ({4/8},-2.8)
+      ({5/8},-2.8) -- ({5/8},-3.8)
+      ({7/8},-3.8) -- ({7/8},-2.8);
+    \foreach \j/\val/\col/\statey in {
+      0/1/bound/0,1/1/bound/0,2/1/bound/0,3/0/unbound/-1,
+      4/1/bound/0,5/0/unbound/-1,6/0/unbound/-1,7/1/bound/0} {
+      \pgfmathsetmacro{\samplex}{\j/8}
+      \fill[\col] (\samplex,\statey) circle[radius=1.9pt];
+      \fill[\col] (\samplex,{\statey-2.8}) circle[radius=1.9pt];
+    }
+    \draw[muted,thin] (\sOn,-1.25) -- (\sOn,-1.47) --
+                      (\sOff,-1.47) -- (\sOff,-1.25);
+    \node[labeltext,below=2pt] at ({(\sOn+\sOff)/2},-1.47) {missed};
+    \draw[muted,thin] (\seenOn,.12) -- (\seenOn,.28) --
+                      (\seenOff,.28) -- (\seenOff,.12);
+    \node[labeltext,above=1pt] at ({(\seenOn+\seenOff)/2},.28) {registered};
+    \draw[muted,thin] (\briefOn,.12) -- (\briefOn,.28) --
+                      (\briefOff,.28) -- (\briefOff,.12);
+    \node[labeltext,above=1pt] at ({(\briefOn+\briefOff)/2},.28) {missed};
+    \node[labeltext,above=1pt] at (0,.28) {$0$};
+    \node[labeltext,above=1pt] at (1,.28) {$T$};
+    \draw[muted,thin,{Stealth[length=2.5pt,width=2.5pt]}-{Stealth[length=2.5pt,width=2.5pt]}]
+        (0,-4.45) -- ({1/8},-4.45);
+    \node[labeltext,below=1pt] at ({.5/8},-4.45) {$\Delta$};
+    \node[labeltext,anchor=west] at (.28,-4.62) {$1$: bound \qquad $0$: unbound};
+  \end{scope}
+  \node[font=\fontsize{9}{11}\selectfont] at (9.81,-6.25)
+    {$\displaystyle Y_B^{(\Delta)}=\frac{1}{M}\sum_j Z_j,
+      \quad Y_U^{(\Delta)}=1-Y_B^{(\Delta)}$};
+\end{tikzpicture}%
+\endgroup%

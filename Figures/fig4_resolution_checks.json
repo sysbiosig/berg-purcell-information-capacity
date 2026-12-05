@@ -1,0 +1,10 @@
+{
+  "all_481_transferred_capacity_points_match_R1_23": true,
+  "independent_quadrature_agrees": true,
+  "max_Eq16_difference_bits": 0.010941030788637951,
+  "halving_Delta_gain_at_kDelta_001_bits": 0.11176594321747091,
+  "N": 1,
+  "kT": 10.0,
+  "cmin_over_Kd_panel_B": 0.01,
+  "scope": "Leading long-window asymptotic offsets; not exact finite-count channel capacities."
+}
