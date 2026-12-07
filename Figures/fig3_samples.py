@@ -17,7 +17,6 @@ import scipy
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.ticker import MaxNLocator
 import clock_readout_validation as engine
 
 OUT = Path(__file__).resolve().parent
@@ -26,7 +25,7 @@ OCCUPANCIES = np.array([.05, .10, .20, .30, .50, .70, .80, .90, .95])
 N = 40_000
 T, K_MINUS, KD, R = 200., 1., 1., .2
 SCATTER_COUNT = 1500
-GRAY, GOLD = '#888888', '#c5a547'
+GRAY, GOLD = '#4c4c4c', '#c4951b'
 
 
 def finite_window_variance(p):
@@ -100,51 +99,66 @@ def simulate(out):
 
 
 def plot(out):
-    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8.3,'pdf.fonttype':42,
-                         'axes.linewidth':.75,'xtick.labelsize':7.3,'ytick.labelsize':7.3})
+    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'pdf.fonttype':42,
+                         'axes.linewidth':.6,'xtick.labelsize':6,'ytick.labelsize':6})
     data=np.load(out/'fig3_samples.npz',allow_pickle=False)
-    fig=plt.figure(figsize=(533.133/72,3.1))
+    # Restore the original joint/marginal layout, measured in PDF points.
+    # Only presentation changes: use the same archived samples and bins.
+    width,height=533.127,217.722
+    fig=plt.figure(figsize=(width/72,height/72))
+    def axes(x,y,w,h,**kwargs):
+        return fig.add_axes([x/width,y/height,w/width,h/height],**kwargs)
     histogram_rows=[]
     bins=np.linspace(0,2.4,401)
     selected=data['scatter_indices']
     for col,(letter,ps,title) in enumerate((('A',(.90,.95),'High occupancy'),('B',(.10,.05),'Low occupancy'))):
-        left=.08+.49*col
-        ax=fig.add_axes([left,.19,.28,.54])
-        top=fig.add_axes([left,.76,.28,.18],sharex=ax)
-        right=fig.add_axes([left+.295,.19,.075,.54],sharey=ax)
+        left=43.85625+276.496336*col
+        ax=axes(left,33.360727,158.491494,127.509338)
+        top=axes(left,165.5,158.491494,32,sharex=ax)
+        right=axes(left+163.246239,33.360727,35.6,127.509338,sharey=ax)
         for p,color in zip(ps,(GRAY,GOLD)):
             i=int(np.flatnonzero(np.isclose(data['p'],p,rtol=0,atol=1e-14))[0])
             yb,yu=data['bound_readout'][i],data['unbound_readout'][i]
-            ax.scatter(yb[selected],yu[selected],s=2.2,alpha=.43,c=color,edgecolors='none',rasterized=True)
-            xx=np.linspace(0,2.4,200)
-            ax.plot(xx,(1-p)/p*xx,':',lw=.8,color=color,alpha=.7)
-            ax.plot(p,1-p,'s',ms=5,mfc='white',mec=color,mew=1,zorder=6)
+            ax.scatter(yb[selected],yu[selected],s=2.2,alpha=.48,c=color,edgecolors='none',rasterized=True)
+            ax.plot(p,1-p,'s',ms=5,mfc='white',mec=color,mew=1.15,zorder=6)
             for state,values,marginal,orientation in [('bound',yb,top,'vertical'),('unbound',yu,right,'horizontal')]:
                 counts,_=np.histogram(values,bins=bins)
                 density=counts/(len(values)*np.diff(bins))
-                if orientation=='vertical':marginal.stairs(density,bins,fill=True,color=color,alpha=.65,lw=0)
-                else:marginal.stairs(density,bins,orientation='horizontal',fill=True,color=color,alpha=.65,lw=0)
+                if orientation=='vertical':marginal.stairs(density,bins,fill=True,color=color,alpha=.55,lw=0)
+                else:marginal.stairs(density,bins,orientation='horizontal',fill=True,color=color,alpha=.55,lw=0)
                 for j,count in enumerate(counts):
                     histogram_rows.append(dict(panel=letter,p=p,readout=state,left=bins[j],right=bins[j+1],count=int(count),density=density[j]))
                 assert counts.sum()==len(values),'Histogram range excludes samples'
-        ax.plot([0,1],[1,0],'--',lw=.9,color='.55',zorder=2)
+        ax.plot([0,1],[1,0],'--',lw=1,color='.55',zorder=2)
         if col==0:
-            ax.set(xlim=(.35,1.8),ylim=(.015,.21))
-            ax.text(.05,.73,r'$p=0.90$',transform=ax.transAxes,color=GRAY,fontsize=7.1)
-            ax.text(.69,.13,r'$p=0.95$',transform=ax.transAxes,color=GOLD,fontsize=7.1)
-            ax.text(.36,.91,'exact clock: '+r'$Y_B+Y_U=1$',transform=ax.transAxes,color='.5',fontsize=6.4)
+            ax.set(xlim=(.3,1.75),ylim=(0,.2),
+                   xticks=np.arange(.4,1.7,.2),yticks=np.arange(0,.201,.025))
+            ax.text(.35,.11,r'$p=0.90$',color=GRAY,fontsize=7)
+            ax.text(1.31,.033,r'$p=0.95$',color=GOLD,fontsize=7)
+            ax.annotate('exact clock: '+r'$Y_B+Y_U=1$'+'\n(squares)',
+                        xy=(.9,.1),xytext=(1.42,.181),ha='center',va='center',
+                        color='.55',fontsize=6,
+                        arrowprops=dict(arrowstyle='-',color='.55',lw=.6,shrinkB=5))
+            upper_note,side_note='overlapping','separated'
         else:
-            ax.set(xlim=(.005,.23),ylim=(.35,1.8))
-            ax.text(.58,.71,r'$p=0.10$',transform=ax.transAxes,color=GRAY,fontsize=7.1)
-            ax.text(.09,.17,r'$p=0.05$',transform=ax.transAxes,color=GOLD,fontsize=7.1)
-            ax.text(.36,.04,'exact clock: '+r'$Y_B+Y_U=1$',transform=ax.transAxes,color='.5',fontsize=6.4)
+            ax.set(xlim=(0,.2),ylim=(.3,1.75),
+                   xticks=np.arange(0,.201,.05),yticks=np.arange(.4,1.61,.2))
+            ax.text(.05,.35,r'$p=0.05$',ha='center',color=GOLD,fontsize=7)
+            ax.text(.112,.35,r'$p=0.10$',ha='center',color=GRAY,fontsize=7)
+            ax.annotate('exact clock:\n'+r'$Y_B+Y_U=1$'+'\n(squares)',
+                        xy=(.193,.807),xytext=(.177,.48),ha='center',va='center',
+                        color='.55',fontsize=6,
+                        arrowprops=dict(arrowstyle='-',color='.55',lw=.6,shrinkB=2))
+            upper_note,side_note='separated','overlapping'
         ax.set(xlabel=r'bound-time readout $Y_B=T_B/T_v$',ylabel=r'unbound-time readout $Y_U=T_U/T_v$')
         ax.spines[['top','right']].set_visible(False)
-        ax.xaxis.set_major_locator(MaxNLocator(4));ax.yaxis.set_major_locator(MaxNLocator(4))
-        ax.tick_params(length=3,pad=2)
+        ax.tick_params(length=3,pad=3,width=.6)
         top.axis('off');right.axis('off')
-        fig.text(left-.065,.958,letter,weight='bold',fontsize=10)
-        fig.text(left+.005,.958,title+rf', $p={ps[0]:.2f},\ {ps[1]:.2f}$',fontsize=8)
+        fig.text((left-25.75625)/width,198.5/height,letter,weight='bold',fontsize=9)
+        fig.text(left/width,204.5/height,title+rf', $p={ps[0]:.2f},\ {ps[1]:.2f}$',fontsize=8)
+        fig.text((left+163.246239)/width,171.5/height,upper_note,color='.55',fontsize=6)
+        fig.text((left+202)/width,(33.360727+127.509338/2)/height,side_note,
+                 color='.55',fontsize=6,rotation=90,ha='center',va='center')
     fig.savefig(out/'fig3_readout_distributions.pdf',dpi=300)
     fig.savefig(out/'fig3_readout_distributions.png',dpi=180)
     plt.close(fig)

@@ -1,5 +1,11 @@
 # Release verification
 
+Presentation update checked on 7 December 2026: restored the earlier layout,
+axes and annotations in Fig. 3A/B, including the overlapping/separated labels.
+Replotted from the saved samples without rerunning simulations. The raw sample
+archive, seed/run record, summary CSV, histogram CSV and C–F artwork are
+byte-for-byte unchanged. Release checksums and data verification pass.
+
 Checked on 5 December 2026 using Python 3.9.13, NumPy 1.21.5, SciPy 1.9.1,
 Matplotlib 3.5.2 and TeX Live.
 

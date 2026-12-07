@@ -30,6 +30,10 @@ coefficient of variation 0.2. The PCG64 master seed is **2026120503**.
 factor and clock readout, both normalized outputs, initial state and switch count.
 Complete event-time lists are not stored. `fig3_run.json` records RNG streams,
 software versions, hashes and exact finite-window moment checks.
+The recorded simulation-script hash identifies the original data-generating
+version; the current script restores the earlier panel layout and annotations
+without changing the simulation or saved samples. Its current hash is in
+`release_manifest.json`.
 
 Each marginal histogram in A or B uses all 40,000 samples for its occupancy;
 each scatter cloud shows the first 1,500 in stored order, with no reselection.
